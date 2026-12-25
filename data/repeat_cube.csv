@@ -1,0 +1,9 @@
+city_clean,experiment_group,customers,repeaters
+Bengaluru,control,1541,1279
+Bengaluru,free_delivery,1548,1376
+Gurugram,control,780,653
+Gurugram,free_delivery,803,706
+Hyderabad,control,787,645
+Hyderabad,free_delivery,773,676
+Mumbai,control,1318,1108
+Mumbai,free_delivery,1418,1244
