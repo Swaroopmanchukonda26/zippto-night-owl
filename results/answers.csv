@@ -1,0 +1,22 @@
+question,metric,answer,query
+Q1,Delivered orders after cleaning (16w),316981,SELECT COUNT(*) FROM cleaned;
+Q2,Net GMV since launch — Bengaluru (INR),32123771.74,"SELECT city_clean, SUM(net_gmv) FROM cleaned WHERE since_launch GROUP BY 1 ORDER BY 2 DESC;"
+Q2,Net GMV since launch — Mumbai (INR),29164027.49,"SELECT city_clean, SUM(net_gmv) FROM cleaned WHERE since_launch GROUP BY 1 ORDER BY 2 DESC;"
+Q2,Net GMV since launch — Gurugram (INR),17017372.66,"SELECT city_clean, SUM(net_gmv) FROM cleaned WHERE since_launch GROUP BY 1 ORDER BY 2 DESC;"
+Q2,Net GMV since launch — Hyderabad (INR),16815852.52,"SELECT city_clean, SUM(net_gmv) FROM cleaned WHERE since_launch GROUP BY 1 ORDER BY 2 DESC;"
+Q3,Night share of orders since launch (%),16.8904,SELECT 100.0*SUM(night)/COUNT(*) FROM cleaned WHERE since_launch;
+Q4,AOV night (INR),475.08,"SELECT night, AVG(gmv) FROM cleaned WHERE since_launch GROUP BY 1;"
+Q4,AOV day (INR),575.3,"SELECT night, AVG(gmv) FROM cleaned WHERE since_launch GROUP BY 1;"
+Q5,On-time % night,80.3122,"SELECT night, 100.0*AVG(delivered_minutes<=promised_minutes) FROM cleaned WHERE since_launch GROUP BY 1;"
+Q5,On-time % day,66.584,"SELECT night, 100.0*AVG(delivered_minutes<=promised_minutes) FROM cleaned WHERE since_launch GROUP BY 1;"
+Q6,Contribution margin/order night (INR),-21.52,"SELECT night, (SUM(margin_pre_store)-CASE WHEN night THEN 2300*16*56 ELSE 0 END)/COUNT(*) FROM margin_cte GROUP BY 1; -- full CTE in queries.sql"
+Q6,Contribution margin/order day (INR),97.17,"SELECT night, (SUM(margin_pre_store)-CASE WHEN night THEN 2300*16*56 ELSE 0 END)/COUNT(*) FROM margin_cte GROUP BY 1; -- full CTE in queries.sql"
+Q7,Most negative night margin city,Hyderabad (-52.14 INR/order),"SELECT city_clean, (SUM(margin_pre_store)-2300*4*56)/COUNT(*) FROM margin_cte WHERE night GROUP BY 1 ORDER BY 2; -- full CTE in queries.sql"
+Q8,Night repeat rate (%),85.7159,"SELECT 100.0*AVG(n>=2) FROM (SELECT customer_id, COUNT(*) n FROM cleaned WHERE since_launch AND night GROUP BY 1);"
+Q9,Refund rate night (% GMV),2.7188,"SELECT night, -100.0*SUM(refund_gmv)/SUM(gmv) FROM cleaned WHERE since_launch GROUP BY 1;"
+Q9,Refund rate day (% GMV),1.8104,"SELECT night, -100.0*SUM(refund_gmv)/SUM(gmv) FROM cleaned WHERE since_launch GROUP BY 1;"
+Q10,Duplicate order rows removed,3702,SELECT COUNT(*)-COUNT(DISTINCT order_id) FROM orders_raw;
+Q11,Raw rows with UTC timestamps,102224,SELECT COUNT(*) FROM orders_raw WHERE created_at LIKE '%Z';
+Q12,Night orders/assigned user — free delivery,0.746706,"SELECT experiment_group, AVG(night_orders) FROM per_user GROUP BY 1; -- per_user CTE in queries.sql"
+Q12,Night orders/assigned user — control,0.650129,"SELECT experiment_group, AVG(night_orders) FROM per_user GROUP BY 1; -- per_user CTE in queries.sql"
+Q12,Lift (%),14.855,"SELECT experiment_group, AVG(night_orders) FROM per_user GROUP BY 1; -- per_user CTE in queries.sql"
